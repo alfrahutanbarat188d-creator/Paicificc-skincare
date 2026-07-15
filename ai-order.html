@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OGTA AI Tailor - Estimasi Harga Jahit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ai-order.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <img src="images/Ogtalogo.png" alt="Rumah Jahit OGTA">
+    <div class="logo-text">
+      <div class="brand">Rumah Jahit</div>
+      <div class="name">OGTA</div>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="ai-order.html" class="active">✨ AI Estimasi</a></li>
+      <li><a href="https://wa.me/6282320856806" target="_blank">Custom Order</a></li>
+      <li><a href="dashboard.html">🛠️ Admin</a></li>
+    </ul>
+  </nav>
+  <a class="order-now-btn" href="https://wa.me/6282320856806" target="_blank">Order Now</a>
+</header>
+
+<!-- AI Estimator Section -->
+<section class="ai-estimator">
+  <div class="container">
+    <div class="ai-header">
+      <h1>✨ OGTA AI Tailor</h1>
+      <p>Estimasi harga jahit cerdas dengan teknologi AI</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-steps">
+        <span class="step active" data-step="1">1. Upload</span>
+        <span class="step" data-step="2">2. Data</span>
+        <span class="step" data-step="3">3. Ukuran</span>
+        <span class="step" data-step="4">4. Bahan</span>
+        <span class="step" data-step="5">5. Analisis</span>
+        <span class="step" data-step="6">6. Hasil</span>
+      </div>
+    </div>
+
+    <!-- Step Container -->
+    <div class="step-container">
+      
+      <!-- STEP 1: Upload Foto -->
+      <div class="step-content active" data-step="1">
+        <h2>📸 Upload Foto Pakaian</h2>
+        <p class="step-desc">Upload maksimal 5 foto pakaian yang ingin dijahit (format: JPG, PNG, WEBP)</p>
+        
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📁</div>
+          <p>Drag & drop foto di sini</p>
+          <p class="upload-sub">atau klik untuk memilih file</p>
+          <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp" style="display:none;">
+        </div>
+        
+        <div class="preview-container" id="previewContainer"></div>
+        
+        <div class="step-actions">
+          <button class="btn btn-solid" onclick="goToStep(2)">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Data Pesanan -->
+      <div class="step-content" data-step="2">
+        <h2>📋 Data Pesanan</h2>
+        
+        <div class="form-group">
+          <label>Deskripsi Pakaian</label>
+          <textarea id="deskripsi" placeholder="Contoh: Kebaya brokat dengan payet, lengan panjang..." rows="3"></textarea>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="kategori">
+              <option value="anak">Anak</option>
+              <option value="dewasa" selected>Dewasa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <select id="jenisKelamin">
+              <option value="pria">Pria</option>
+              <option value="wanita" selected>Wanita</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Jenis Pakaian</label>
+          <select id="jenisPakaian">
+            <option value="kebaya-set">Kebaya (Set)</option>
+            <option value="kebaya-atasan">Kebaya (Atasan)</option>
+            <option value="kebaya-bawahan">Kebaya (Bawahan)</option>
+            <option value="baju-muslim-set">Baju Muslim (Set)</option>
+            <option value="baju-muslim-atasan">Baju Muslim (Atasan)</option>
+            <option value="jas-set">Jas (Set + Celana + Rompi)</option>
+            <option value="jas-saja">Jas (Saja)</option>
+            <option value="rompi">Rompi</option>
+            <option value="celana-jas">Celana Jas</option>
+            <option value="gaun-muslim">Gaun Muslim</option>
+            <option value="dress">Dress / Gaun Pesta</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Jumlah</label>
+          <input type="number" id="jumlah" value="1" min="1" max="10">
+        </div>
+        
+        <div class="step-actions">
+          <button class="btn btn-outline" onclick="goToStep(1)">← Kembali</button>
+          <button class="btn btn-solid" onclick="goToStep(3)">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Ukuran -->
+      <div class="step-content" data-step="3">
+        <h2>📏 Ukuran Badan</h2>
+        <p class="step-desc">Masukkan ukuran badan Anda (dalam cm)</p>
+        
+        <div class="size-section">
+          <h3>Atasan</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Panjang Bahu
+                <span class="help-icon" onclick="showMeasurementHelp('bahu')">?</span>
+              </label>
+              <input type="number" id="panjangBahu" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Lingkar Dada
+                <span class="help-icon" onclick="showMeasurementHelp('dada')">?</span>
+              </label>
+              <input type="number" id="lingkarDada" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Lingkar Pinggang
+                <span class="help-icon" onclick="showMeasurementHelp('pinggang')">?</span>
+              </label>
+              <input type="number" id="lingkarPinggang" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Lingkar Pinggul
+                <span class="help-icon" onclick="showMeasurementHelp('pinggul')">?</span>
+              </label>
+              <input type="number" id="lingkarPinggul" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Lingkar Lengan Atas
+                <span class="help-icon" onclick="showMeasurementHelp('lenganAtas')">?</span>
+              </label>
+              <input type="number" id="lingkarLenganAtas" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Panjang Lengan
+                <span class="help-icon" onclick="showMeasurementHelp('panjangLengan')">?</span>
+              </label>
+              <input type="number" id="panjangLengan" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>
+              Panjang Baju
+              <span class="help-icon" onclick="showMeasurementHelp('panjangBaju')">?</span>
+            </label>
+            <input type="number" id="panjangBaju" placeholder="cm">
+          </div>
+        </div>
+
+        <div class="size-section">
+          <h3>Bawahan</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Lingkar Pinggang
+                <span class="help-icon" onclick="showMeasurementHelp('pinggang')">?</span>
+              </label>
+              <input type="number" id="lingkarPinggangBawahan" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Lingkar Pinggul
+                <span class="help-icon" onclick="showMeasurementHelp('pinggul')">?</span>
+              </label>
+              <input type="number" id="lingkarPinggulBawahan" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Lingkar Paha
+                <span class="help-icon" onclick="showMeasurementHelp('paha')">?</span>
+              </label>
+              <input type="number" id="lingkarPaha" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Lingkar Lutut
+                <span class="help-icon" onclick="showMeasurementHelp('lutut')">?</span>
+              </label>
+              <input type="number" id="lingkarLutut" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Lingkar Bawah Celana
+                <span class="help-icon" onclick="showMeasurementHelp('bawahCelana')">?</span>
+              </label>
+              <input type="number" id="lingkarBawahCelana" placeholder="cm">
+            </div>
+            <div class="form-group">
+              <label>
+                Panjang Celana
+                <span class="help-icon" onclick="showMeasurementHelp('panjangCelana')">?</span>
+              </label>
+              <input type="number" id="panjangCelana" placeholder="cm">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>
+              Panjang Selangkangan
+              <span class="help-icon" onclick="showMeasurementHelp('selangkangan')">?</span>
+            </label>
+            <input type="number" id="panjangSelangkangan" placeholder="cm">
+          </div>
+        </div>
+
+        <button class="btn btn-outline" onclick="showMeasurementHelp('all')" style="margin: 10px 0;">
+          📏 Tidak punya meteran?
+        </button>
+        
+        <div class="step-actions">
+          <button class="btn btn-outline" onclick="goToStep(2)">← Kembali</button>
+          <button class="btn btn-solid" onclick="goToStep(4)">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Bahan -->
+      <div class="step-content" data-step="4">
+        <h2>🧵 Pilih Bahan</h2>
+        
+        <div class="bahan-options">
+          <div class="bahan-option" onclick="selectBahan('ogta')">
+            <div class="bahan-icon">👗</div>
+            <h3>Menggunakan Bahan OGTA</h3>
+            <p>Bahan berkualitas premium dari OGTA Fashion</p>
+          </div>
+          <div class="bahan-option" onclick="selectBahan('sendiri')">
+            <div class="bahan-icon">📦</div>
+            <h3>Menggunakan Bahan Sendiri</h3>
+            <p>Kirim bahan Anda ke OGTA Fashion</p>
+          </div>
+        </div>
+        
+        <div class="step-actions">
+          <button class="btn btn-outline" onclick="goToStep(3)">← Kembali</button>
+          <button class="btn btn-solid" onclick="analyzeWithAI()">🔍 Analisis AI</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Loading Analisis -->
+      <div class="step-content" data-step="5">
+        <h2>⏳ AI Sedang Menganalisis...</h2>
+        
+        <div class="loading-container">
+          <div class="loading-spinner"></div>
+          <p id="loadingText">Menganalisis gambar dengan AI...</p>
+          <div class="loading-progress">
+            <div class="loading-bar" id="loadingBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: Hasil -->
+      <div class="step-content" data-step="6">
+        <h2>📊 Hasil Estimasi</h2>
+        
+        <div class="result-container" id="resultContainer">
+          <div class="result-card">
+            <h3>Jenis Pakaian</h3>
+            <p id="resultJenis">-</p>
+          </div>
+          
+          <div class="result-card">
+            <h3>Detail Pakaian</h3>
+            <ul id="resultDetail">
+              <li>-</li>
+            </ul>
+          </div>
+          
+          <div class="result-card">
+            <h3>Kategori</h3>
+            <p id="resultKategori">-</p>
+          </div>
+          
+          <div class="result-card">
+            <h3>Ukuran</h3>
+            <p id="resultUkuran">-</p>
+          </div>
+          
+          <div class="result-card">
+            <h3>Bahan</h3>
+            <p id="resultBahan">-</p>
+          </div>
+          
+          <div class="result-card highlight">
+            <h3>💰 Estimasi Harga</h3>
+            <p id="resultHarga" style="font-size: 28px; font-weight: 700; color: var(--gold-deep);">Rp 0</p>
+          </div>
+          
+          <div class="result-card">
+            <h3>⏱️ Estimasi Waktu</h3>
+            <p id="resultWaktu">- hari</p>
+          </div>
+          
+          <div class="result-card">
+            <h3>🤖 Confidence AI</h3>
+            <p id="resultConfidence">-%</p>
+          </div>
+          
+          <div class="result-card bonus" id="bonusContainer" style="display:none;">
+            <h3>🎁 Bonus</h3>
+            <p id="resultBonus">-</p>
+          </div>
+        </div>
+        
+        <div class="result-note">
+          <p>⚠️ <em>Harga merupakan estimasi dan akan dikonfirmasi kembali oleh admin OGTA Fashion.</em></p>
+        </div>
+        
+        <div class="result-actions">
+          <button class="btn btn-outline" onclick="resetForm()">🔄 Ulangi</button>
+          <button class="btn btn-solid" id="waOrderBtn" onclick="orderViaWhatsApp()">
+            💬 Pesan Sekarang via WhatsApp
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Measurement Help Modal -->
+<div class="modal-overlay" id="measurementModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeMeasurementModal()">&times;</button>
+    <h2 id="measurementTitle">Cara Mengukur</h2>
+    <div id="measurementContent" class="modal-text">
+      <p>Gunakan meteran kain dan ukur dengan posisi badan berdiri tegak.</p>
+      <ul>
+        <li><strong>Panjang Bahu:</strong> Dari ujung bahu kiri ke ujung bahu kanan.</li>
+        <li><strong>Lingkar Dada:</strong> Ukur melingkar di bagian dada terbesar.</li>
+        <li><strong>Lingkar Pinggang:</strong> Ukur melingkar di bagian pinggang terkecil.</li>
+        <li><strong>Lingkar Pinggul:</strong> Ukur melingkar di bagian pinggul terbesar.</li>
+      </ul>
+      <div id="noMeteranInfo" style="display:none; margin-top: 20px; padding: 15px; background: #f0ede8; border-radius: 8px;">
+        <h4>Tidak punya meteran?</h4>
+        <p>Gunakan tali, benang, atau pita untuk mengukur, lalu ukur panjang tali menggunakan penggaris.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="images/Ogtalogo.png" alt="Rumah Jahit OGTA" style="width:40px;height:40px;">
+        <div class="logo-text">
+          <div class="brand">Rumah Jahit</div>
+          <div class="name">OGTA</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="ai-order.html">✨ AI Estimasi</a></li>
+        <li><a href="dashboard.html">🛠️ Admin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <div class="contact-item">📞 0823-2085-6806</div>
+      <div class="contact-item">✉️ info@rumahjahitogta.com</div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Rumah Jahit OGTA. All rights reserved.</div>
+</footer>
+
+<script src="js/ai-order.js"></script>
+</body>
+</html>
